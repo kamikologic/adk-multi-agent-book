@@ -10,6 +10,7 @@ SequentialAgent + ParallelAgent を組み合わせたマルチエージェント
     # Workflow rootのため、v2.2.0では adk run での確認を推奨
 """
 
+from adk_plusbridge import PlusBridgeLlm
 from google.adk import Agent
 from google.adk.agents import ParallelAgent, SequentialAgent
 
@@ -18,7 +19,8 @@ from . import tools
 # --- 調査フェーズ: 3つの専門エージェントが並列で情報を収集 ---
 
 spot_researcher = Agent(
-    model="gemini-3.5-flash",
+    # model="gemini-3.5-flash",
+    model=PlusBridgeLlm.from_env(),
     name="spot_researcher",
     instruction=(
         "あなたは観光スポットの専門家です。"
@@ -30,7 +32,8 @@ spot_researcher = Agent(
 )
 
 restaurant_researcher = Agent(
-    model="gemini-3.5-flash",
+    # model="gemini-3.5-flash",
+    model=PlusBridgeLlm.from_env(),
     name="restaurant_researcher",
     instruction=(
         "あなたはグルメの専門家です。"
@@ -42,7 +45,8 @@ restaurant_researcher = Agent(
 )
 
 transport_researcher = Agent(
-    model="gemini-3.5-flash",
+    # model="gemini-3.5-flash",
+    model=PlusBridgeLlm.from_env(),
     name="transport_researcher",
     instruction=(
         "あなたは交通手段の専門家です。"
@@ -62,7 +66,8 @@ research_phase = ParallelAgent(
 # --- 計画フェーズ: 調査結果を統合して計画を立てる ---
 
 schedule_planner = Agent(
-    model="gemini-3.5-flash",
+    # model="gemini-3.5-flash",
+    model=PlusBridgeLlm.from_env(),
     name="schedule_planner",
     instruction=(
         "あなたは旅行スケジュールの作成担当です。"
@@ -77,7 +82,8 @@ schedule_planner = Agent(
 )
 
 budget_reporter = Agent(
-    model="gemini-3.5-flash",
+    # model="gemini-3.5-flash",
+    model=PlusBridgeLlm.from_env(),
     name="budget_reporter",
     instruction=(
         "あなたは旅行予算の計算担当です。"

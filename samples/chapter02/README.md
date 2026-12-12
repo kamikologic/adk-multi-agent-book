@@ -47,7 +47,10 @@ cp .env.example .env
 
 ## 実行
 
-ハンズオンの旅行プランナーを動かします。
+ハンズオンの旅行プランナーは、chapter01と同じADK仮想環境にインストールしたPlusBridgeを使います。
+`travel_planner/.env` の `PLUSBRIDGE_MODEL` でモデルを指定します。設定例は `gpt-6.2-sol` です。
+ChatGPTの使用量設定でアプリのクレジット利用をオフにしたうえで、`PLUSBRIDGE_PLAN_ONLY=1` を有効にしてください。
+旅行プランナーの検索ツールはサンプル内のデータを使うため、Google APIキーは不要です。
 
 ```bash
 cd samples/chapter02

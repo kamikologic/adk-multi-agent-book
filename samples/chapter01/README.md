@@ -20,12 +20,23 @@ ADKで最初のエージェントを動かすサンプルです。天気情報�
 ```bash
 cd samples/chapter01
 pip install -r requirements.txt
-
-cd hello_adk
-cp .env.example .env
 ```
 
-`.env`に`GOOGLE_API_KEY`を設定してください。APIキーは https://aistudio.google.com/apikey から取得できます。Google Cloudプロジェクトは不要です。
+[PlusBridge の手順](../../../../plusbridge/README.md#google-adk-から使う)に沿ってセットアップし、ChatGPT にサインインします。作業スペースのルート `GeneralAppDev` から、ADK の仮想環境にインストールします。
+
+```bash
+uv pip install --python google-adk-book/.venv/bin/python -e ./plusbridge
+```
+
+初回は chapter01 ディレクトリで設定ファイルを作成します。
+
+```bash
+cp -n hello_adk/.env.example hello_adk/.env
+```
+
+ChatGPT の使用量設定でアプリのクレジット利用をオフにし、`hello_adk/.env` の `PLUSBRIDGE_PLAN_ONLY=1` のコメントを解除します。GPT モデルを指定する場合は、PlusBridge ディレクトリの `npm run models` で表示された `slug` を `PLUSBRIDGE_MODEL` に設定してください。空欄なら一覧の先頭を使います。ADK が起動時に `.env` を読み込みます。
+
+Gemini に戻す場合は、`hello_adk/agent.py` の `PlusBridgeLlm` の import と `model=PlusBridgeLlm.from_env()` をコメントアウトし、元の Gemini モデル指定のコメントを解除します。`hello_adk/.env` に `GOOGLE_API_KEY` と `GOOGLE_GENAI_USE_VERTEXAI=FALSE` を設定してください。
 
 ## 実行
 

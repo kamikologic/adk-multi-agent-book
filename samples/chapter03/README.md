@@ -58,3 +58,28 @@ pytest tests/
 ## スキルの配置について
 
 スキル本体（`SKILL.md`とその参照ファイル）は`skills/`にまとめ、スキルが使う関数ツールはエージェント側の`tools.py`に置いています。スキルディレクトリ内にPythonコードを置かない構成です。`review_analysis_example/`は、この分離を保ったままスキルを組み込む手順を独立したディレクトリで示したものです。
+
+## 3-2-7 を GPT で試す
+
+`context_propagation` は第2章と同じ PlusBridge を使います。本人のローカル環境で PlusBridge の初回ログインを済ませてから、第3章のディレクトリで実行します。
+
+```bash
+uv venv --python 3.13 .venv
+source .venv/bin/activate
+uv pip install -r requirements.txt pytest -e ../../../../plusbridge
+npm --prefix ../../../../plusbridge run models
+```
+
+[ChatGPT の使用量設定](https://chatgpt.com/settings/usage)でアプリのクレジット利用がオフであることを確認し、`context_propagation/.env` に以下を設定します。1行目は確認済みの印で、課金を制御する機能はありません。モデル名には一覧の slug を指定します。
+
+```dotenv
+PLUSBRIDGE_PLAN_ONLY=1
+PLUSBRIDGE_MODEL=gpt-6.2-sol
+```
+
+`adk run context_propagation` を起動し、同じセッションで順に質問します。
+
+1. 「注文管理の担当者に転送して、私の名前と会員ランクを教えてください」
+2. 「接続トラブルで技術サポートに転送してください。技術担当者から私の名前を呼んでください」
+
+ルートのコールバックが未設定の名前と会員ランクを「田中太郎」「premium」で補います。両担当が同じ State から名前を読みます。会員ランクを動的な指示に含めるのは注文担当だけです。外部通信なしで確認するには `python -m pytest tests/test_multi_agent_state.py` を実行します。

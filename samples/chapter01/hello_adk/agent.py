@@ -15,6 +15,8 @@ get_sightseeing を追加してエージェントを拡張する流れを解説�
 
 from google.adk import Agent
 
+from adk_plusbridge import PlusBridgeLlm
+
 
 def get_weather(city: str) -> dict:
     """指定された都市の天気情報を返す（ダミー実装）
@@ -89,7 +91,8 @@ def get_sightseeing(city: str) -> dict:
 
 # エージェント定義
 root_agent = Agent(
-    model="gemini-3.5-flash",
+    # model="gemini-3.5-flash",
+    model=PlusBridgeLlm.from_env(),
     name="weather_agent",
     instruction=(
         "ユーザーが指定した都市の天気と観光情報を教えてください。"
